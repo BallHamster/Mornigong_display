@@ -1,3 +1,4 @@
+<img src="Images/3d.png" alt="3d render" width="600">
 # Mornigong_display
 Welcome all to my project mornigong, and this part of it: Mornigong display.
 This project uses a cheap aliexpress eink raw screen (Image below), a raspberry pi zero 2 w, and a custom made driver board for the screen.
@@ -10,9 +11,8 @@ This is the final PCB layout, and routing. Everything is close to the components
 <img src="Images/table.png" alt="Table of resistors" width="600">
 This is a help table for the resistor voltages with the reference numbers.
 
-<img src="Images/3d.png" alt="3d render" width="600">
-This is the 3d render of the board. It is designed to be a hat for the zero 2 w.
-
+## How it works
+The InkyPi software runs on the Raspberry Pi zero 2w, and outputs SPI data and 5v to the hat. The hat passes the SPI on towards the screen through the 24 pin ribbon cable. As the screen I chosse stays cheap due to the fact that it does not have on board power regulation, I had to integrate that into the hat. The hat converts the 5v prodced by the Pi to the needed voltages, and also passes it on through the ribbon cable. (The screen needs 20v, and biig power boosts when triggering a change, as E-ink screeens only need power when changing the displayed stuff.)
 ## Software
 The software I used, is as open-source project, called Inkypi, made by Faith Ak. (https://github.com/fatihak/InkyPi)
 ### Installation guide
@@ -29,6 +29,7 @@ There is a copy of an example software in this repo, called "ex_software.bin" wh
 # Important
 - This project is not tested yet, it only works in theory.
 - All the credits go to Faith ak, for the Inkypi software.
+- There are two 0 resistors tied to US B1 pin. This is due to the fact that some screen models need that tied to Gnd, and others to 3.3v. ONLY ONE NEEDS TO BE CONNECTED, THROUGH A 10K RESISTOR! In this project it needs to be TIED TO GND!
 # BOM
 | Reference number | Description | LCSC part number | Needed number | Minimum order number | Price of minimal order number/needed number ($) | link |
 |---|---|---|---|---|---|---|
