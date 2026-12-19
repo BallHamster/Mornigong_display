@@ -46,4 +46,4 @@ There is a copy of an example software in this repo, called "ex_software.bin" wh
 | U1 | FPC connector 24 pin 0.5 mm, SHOU HAN FPC 0.5-24P | C6364666 | 1 | 5 | 0.86 | https://www.lcsc.com/product-detail/C6364666.html |
 | J1 | 2x20 pin 2.54 mm pin header | C2977589 | 1 | 5 | 1.62 | https://www.lcsc.com/product-detail/C2977589.html |
 | - | Screen | - | 1 | 1 | 15 | https://www.aliexpress.com/item/1005006901112592.html |
-| U2 | Raspberry pi zero 2 w | - | 1 | 1 | 20 | https://malnapc.hu/raspberry-pi-zero-2-w?src=raspberrypi |
+| U2 | Raspberry pi zero 2 w | - | 1 | 1 | 20 | https://www.pi-shop.hu/raspberry-pi-zero-2-w? |
