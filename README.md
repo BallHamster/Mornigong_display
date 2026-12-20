@@ -66,8 +66,7 @@ sudo timedatectl set-timezone *Your timezone*
 
 # Important
 - This project is not tested yet, it only works in theory.
-- All the credits go to Faith ak, for the Inkypi software.
-- There are two 0 resistors tied to US B1 pin. This is due to the fact that some screen models need that tied to Gnd, and others to 3.3v. ONLY ONE NEEDS TO BE CONNECTED, WITHOUT RESISTOR! In this project it needs to be TIED TO GND!
+
 # BOM
 | Reference number | Description | LCSC part number | Needed number | Minimum order number | Price of minimal order number/needed number ($) | Link |
 |---|---|---:|---:|---:|---:|---|
