@@ -14,18 +14,55 @@ This is a help table for the resistor voltages with the reference numbers.
 
 ## How it works
 The InkyPi software runs on the Raspberry Pi zero 2w, and outputs SPI data and 5v to the hat. The hat passes the SPI on towards the screen through the 24 pin ribbon cable. As the screen I chosse stays cheap due to the fact that it does not have on board power regulation, I had to integrate that into the hat. The hat converts the 5v prodced by the Pi to the needed voltages, and also passes it on through the ribbon cable. (The screen needs 20v, and biig power boosts when triggering a change, as E-ink screeens only need power when changing the displayed stuff.)
-## Software
-The software I used, is as open-source project, called Inkypi, made by Faith Ak. (https://github.com/fatihak/InkyPi)
-### Installation guide
-- Write an image of an official Raspberry pi OS lite 64bit on your sdcard/usb drive.
-- Clone the repository: ```git clone https://github.com/fatihak/InkyPi.git```
-- Navigate to the project directory: ```cd InkyPi```
-- Run the installation script with sudo: ```sudo bash install/install.sh -W epd7in5b_HD``` (as the screen I am using is an exact copy of the Waveshare 7.5 in model.)
-- Restart your pi
-- Head to https://<your_pi_ip> for configuration and first time setup.
 
-### Example software
-There is a copy of an example software in this repo, called "ex_software.bin" which is an image of the directory of Inkypi on my RPI with my screen model.
+## Software Installation guide
+
+### 1. Enable SPI
+
+```bash
+sudo raspi-config
+````
+
+- Interface Options
+- SPI
+- Enable
+
+Reboot:
+
+```
+sudo reboot
+```
+
+### **2. Install dependencies**
+
+```
+sudo apt update
+sudo apt install -y python3-pil python3-rpi.gpio python3-spidev fonts-dejavu-core git
+```
+
+### **3. Download Waveshare drivers**
+
+```
+cd /opt
+sudo git clone --depth 1 https://github.com/waveshareteam/e-Paper.git
+```
+
+### **4. Install the clock application**
+
+```
+sudo mkdir -p /opt/epaper-clock
+```
+
+Copy `clock.py` into:
+
+`/opt/epaper-clock/clock.py`
+
+### **5. Set timezone**
+
+```
+sudo timedatectl set-timezone *Your timezone*
+```
+
 
 # Important
 - This project is not tested yet, it only works in theory.
